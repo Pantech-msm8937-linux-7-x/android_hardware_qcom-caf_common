@@ -165,9 +165,11 @@ endif
 # List of targets that use master side content protection
 MASTER_SIDE_CP_TARGET_LIST := msm8996 $(UM_4_4_FAMILY) $(UM_4_9_FAMILY) $(UM_4_14_FAMILY) $(UM_4_19_FAMILY)
 
-# Opt-in for old rmnet_data driver
+# Opt-in for old rmnet_data driver, but for a kernel with the upstream one
 ifeq ($(filter $(UM_5_15_FAMILY),$(TARGET_BOARD_PLATFORM)),)
+ifneq ($(TARGET_KERNEL_HAS_UPSTREAM_RMNET),true)
     SOONG_CONFIG_rmnetctl_old_rmnet_data := true
+endif
 endif
 
 # Use full QTI gralloc struct for GKI 2.0 targets

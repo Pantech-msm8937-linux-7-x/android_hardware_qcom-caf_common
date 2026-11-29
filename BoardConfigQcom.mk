@@ -349,9 +349,11 @@ ifneq ($(filter $(MASTER_SIDE_CP_TARGET_LIST),$(TARGET_BOARD_PLATFORM)),)
     SOONG_CONFIG_qtidisplay_master_side_cp := true
 endif
 
-# Opt-in for old rmnet_data driver
+# Opt-in for old rmnet_data driver, but for a kernel with the upstream one
 ifeq ($(filter $(UM_5_15_FAMILY) $(UM_6_1_FAMILY) $(UM_6_6_FAMILY) $(UM_6_12_FAMILY),$(TARGET_BOARD_PLATFORM)),)
+ifneq ($(TARGET_KERNEL_HAS_UPSTREAM_RMNET),true)
     $(call soong_config_set,rmnetctl,old_rmnet_data,true)
+endif
 endif
 
 # Use full QTI gralloc struct for GKI 2.0 targets
